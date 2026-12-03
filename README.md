@@ -17,6 +17,7 @@
 | 安装并完成第一次调用 | [Codex／Claude／WorkBuddy 安装与升级](product-manager/INSTALL.md) |
 | 查常用指令、26 个模式与详细步骤 | [详细使用说明](product-manager/USER_GUIDE.md) |
 | 按一个案例练习从需求到验收 | [电商 AI 客服演练](product-manager/examples/ecommerce-customer-service.md) |
+| 系统训练 AI 产品经理工作与面试能力 | [AI 产品经理技能训练（第 01–06 期）](training/README.md) |
 | 查看运行规则或本次修复 | [SKILL.md](product-manager/SKILL.md) · [CHANGELOG](product-manager/CHANGELOG.md) |
 
 ## 能解决哪些问题
