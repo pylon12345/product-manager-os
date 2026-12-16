@@ -1,6 +1,6 @@
 # 安装、升级与调用确认
 
-适用版本：v1.2.1｜核对日期：2026-10-02。
+适用版本：v1.3.0｜核对日期：2026-10-02。
 
 安装对象是**完整的 `product-manager/` 目录**。只复制 `SKILL.md` 会丢失引用的模板、模式和工具。
 
@@ -94,7 +94,7 @@ $product-manager 先评估这个需求是否值得做。
 项目和需求：……
 ```
 
-确认实际读取路径与主文件 `v1.2.1` 标题，而非仅回复“已调用”。未显示时先新开任务，仍无变化则重启 Codex，并检查权限、重复安装或宿主禁用配置。
+确认实际读取路径与主文件 `v1.3.0` 标题，而非仅回复“已调用”。未显示时先新开任务，仍无变化则重启 Codex，并检查权限、重复安装或宿主禁用配置。
 
 <a id="claude-code"></a>
 
@@ -168,7 +168,7 @@ Copy-Item -LiteralPath './product-manager' -Destination $pmClaudeProjectSkills -
 
 Claude 账号内的自定义 Skill 通过 ZIP 上传，见 [Claude 官方使用说明](https://support.claude.com/en/articles/12512180-use-skills-in-claude)（核对日期：2026-10-02）。
 
-1. 使用 [Releases](https://github.com/pylon12345/product-manager-os/releases) 中明确标注目标版本的技能包。若 v1.2.1 尚无发行附件，先克隆本仓库主分支，再按下方命令从源码打包，不使用旧版附件代替。
+1. 使用 [Releases](https://github.com/pylon12345/product-manager-os/releases) 中明确标注目标版本的技能包。若 v1.3.0 尚无发行附件，先取得包含目标版本的分支或提交，再按下方命令从源码打包，不使用旧版附件代替。
 2. 在 Claude 中确认已启用代码执行与文件创建能力；团队账号按组织策略启用 Skills。
 3. 打开 **Customize → Skills**，选择 **+ → Create skill → Upload a skill**。
 4. 上传技能 ZIP，在列表中启用 `product-manager`。
@@ -177,7 +177,7 @@ Claude 账号内的自定义 Skill 通过 ZIP 上传，见 [Claude 官方使用�
 从已校验的源码仓库根目录打包（输出文件存在时先另选路径，不覆盖旧包）：
 
 ```powershell
-Compress-Archive -LiteralPath ./product-manager -DestinationPath ./product-manager-v1.2.1.zip
+Compress-Archive -LiteralPath ./product-manager -DestinationPath ./product-manager-v1.3.0.zip
 ```
 
 打包前确认目录内不含运行时数据库、备份、凭证或私有资料。
@@ -185,7 +185,7 @@ Compress-Archive -LiteralPath ./product-manager -DestinationPath ./product-manag
 不要直接上传 GitHub 的整个源码 ZIP。技能包的顶层目录应为 `product-manager/`，其中直接包含 `SKILL.md` 与配套目录，见 [Claude 官方打包要求](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)。
 
 ```text
-product-manager-v1.2.1.zip
+product-manager-v1.3.0.zip
 └─ product-manager/
    ├─ SKILL.md
    ├─ references/
@@ -202,7 +202,7 @@ product-manager-v1.2.1.zip
 
 WorkBuddy 的官方入口是 **技能 → 添加技能 → 上传技能**，导入后在 **已安装** 中管理启用状态，见 [WorkBuddy 官方技能说明](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)（核对日期：2026-10-02）。
 
-1. 使用上节说明的 v1.2.1 技能 ZIP；没有对应发行附件时从主分支源码打包，保留完整目录。
+1. 使用上节说明的 v1.3.0 技能 ZIP；没有对应发行附件时从目标版本源码打包，保留完整目录。
 2. 在 WorkBuddy 打开技能页面，选择 **添加技能 → 上传技能**。
 3. 拖入 ZIP 或点击 **选择文件** 导入；若客户端提示格式错误，先核对其当前文件类型要求和上面的包结构。
 4. 在 **已安装** 中搜索 `product-manager`（显示名称也可能为 AI Product Manager OS），确认已启用。
@@ -233,7 +233,7 @@ WorkBuddy 的官方入口是 **技能 → 添加技能 → 上传技能**，导�
 4. 替换经过核验的完整目录；备份放在发现目录之外，避免重复加载。
 5. 新任务确认路径与版本，执行一个熟悉的任务；需要回退时恢复完整旧目录。
 
-v1.2.1 恢复并保留可选知识库，继续沿用包外数据目录。升级不会同步、迁移或删除知识库，也不改变已有调度；曾停用的自动化需另行授权恢复。旧正向流程统一到 standard-flow，见 [UPGRADE_NOTES](UPGRADE_NOTES.md)。
+v1.3.0 保留可选知识库，继续沿用包外数据目录。升级不会同步、迁移或删除知识库，也不改变已有调度；曾停用的自动化需另行授权恢复。旧正向流程统一到 standard-flow，见 [UPGRADE_NOTES](UPGRADE_NOTES.md)。
 
 升级前先核对目标、备份和定制，再替换；不要静默覆盖已有安装。
 
@@ -266,4 +266,4 @@ python product-manager/tests/behavior/score.py --check
 
 ## 12. 官方来源与适用日期
 
-新增 Claude、Claude Code 和 WorkBuddy 说明核对日期为 2026-10-02；Codex 说明沿用 2026-10-01 的已核对资料。入口随产品版本变化时，请以本节链接的官方资料与当前客户端为准。Skill 运行版本为 v1.2.1。
+新增 Claude、Claude Code 和 WorkBuddy 说明核对日期为 2026-10-02；Codex 说明沿用 2026-10-01 的已核对资料。入口随产品版本变化时，请以本节链接的官方资料与当前客户端为准。Skill 运行版本为 v1.3.0。

@@ -12,6 +12,8 @@
 
 证据深度与风险成比例：简单可逆的建议在答复中标来源与假设即可；高成本、不可逆或跨角色/跨端决定，应保留可定位的证据索引。外部易变事实遵守 `references/living-sources.md` 的核验规则。
 
+发现证据冲突、来源更新或预算假设变化时，按 `knowledge/evidence-review.md` 复查最可能改变选择的字段。已记录原始引用时，从该版本开始核对。
+
 ## 3. 让建议进入可复查的决策状态
 
 模型方案先是 `PROPOSED`。仅在负责人明确确认或已有可核验授权决策记录时转 `COMMITTED`；记录负责人、选择及放弃的选项、预期结果、护栏和复查触发条件。触发后，用实际指标、用户反馈或验收证据追加 `REVISITED` 事件，写明与预期的差异及继续、调整或停止的下一动作；停止记 `STOPPED`，改为新决定时旧记录标 `SUPERSEDED` 并引用新 ID，被否决的建议记 `REJECTED`。未发生的结果保持 `[待验证]`。见 `references/decision-contract.md` 与 `templates/decision-log.md`。

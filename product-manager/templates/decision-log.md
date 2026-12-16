@@ -13,6 +13,7 @@
 - Criteria / trade-off: 用户价值、成本、风险、可逆性；接受的损失
 - Expected outcome: 指标或可观察变化、基线、观察窗口；缺失项标 `[待验证]`
 - Guardrail / rollback / kill: 护栏、回退方式、停止条件
+- Switch condition: 最强反证、改变推荐的临界值或可观察事件、改选哪个方案
 - Review trigger: 日期或具体事件；不写“定期看看”
 - Next action: owner / action / deadline or trigger
 

@@ -22,3 +22,5 @@
 复杂评估可用 `templates/problem-brief.md` 记录。
 
 不要为了显得精确而制造伪评分。若使用评分，必须说明评分依据。
+
+若团队在多个目标人群或互斥投入间选择，转 `references/mode-strategy.md`。若用户问题已定位、争议在于方案能否带来增量，转 `references/mode-experiment.md`。

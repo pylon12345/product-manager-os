@@ -1,5 +1,5 @@
 name: product-manager
-version: 1.2.1
+version: 1.3.0
 display_name: AI Product Manager OS
 language: zh-CN
 focus:
@@ -39,12 +39,17 @@ core_mechanisms:
   - badcase_triage
   - paired_behavior_comparison
   - knowledge_snapshot_comparison
+  - evidence_impact_review
+  - paired_task_economics
+  - experiment_interpretation
 modes:
   - teach
   - assess
   - discover
   - research-ops
   - competitive-intelligence
+  - strategy
+  - experiment
   - prioritize
   - mvp
   - reverse-decompose

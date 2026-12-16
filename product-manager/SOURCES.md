@@ -22,3 +22,7 @@
 框架名称沿用其公开行业名称，如 Mom Test、JTBD、RICE、Shape Up、Opportunity Solution Tree、Now/Next/Later。使用这些名称不代表复制具体实现文本。
 
 可随时间更新的外部资料入口与使用边界见 `references/living-sources.md`。这些是需要时直接打开核对的入口，不随 Skill 包缓存网页内容。
+
+## v1.3.0 方法维护
+
+[来源与适用边界](references/living-sources.md)列有本轮核对的 GOV.UK 用户研究方法、Microsoft ExP 实验设计、OpenAI 评测建议和 Stripe 计费结构。[决策示例](examples/decision-walkthrough.md)与配对任务数据由本项目构造。临界值、预算与样本结果均为演示。

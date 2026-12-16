@@ -1,6 +1,6 @@
 # Product Manager Skill｜详细使用说明
 
-适用版本：v1.2.1｜更新日期：2026-10-12。
+适用版本：v1.3.0｜更新日期：2026-12-16。
 
 [安装与升级](INSTALL.md) · [主入口](SKILL.md) · [电商 AI 客服演练](examples/ecommerce-customer-service.md) · [版本记录](CHANGELOG.md)
 
@@ -56,7 +56,7 @@ $product-manager
 请给带假设的比较、最小验证和进入自动回复的证据门槛。
 ```
 
-## 4. 26 个模式怎么选择
+## 4. 28 个模式怎么选择
 
 | 模式 | 适用问题 | 典型结果 |
 |---|---|---|
@@ -65,6 +65,8 @@ $product-manager
 | discover | 如何验证用户问题 | JTBD、访谈问题与验证计划 |
 | research-ops | 如何组织持续研究 | 研究计划、招募与综合方法 |
 | competitive-intelligence | 该怎样应对竞争 | 竞品证据、差异化与监测决定 |
+| strategy | 资源应该投入哪个方向 | 机会成本、改选条件和可行范围 |
+| experiment | 如何验证及判读增量 | 验证卡、数据可信度和继续或停止建议 |
 | prioritize | 哪些需求先做或不做 | 优先级、依据与不做项 |
 | mvp | 最小版本要保留什么 | 最小任务闭环与验证标准 |
 | reverse-decompose | 接手已有仓库 | 可追溯能力、任务和依赖图 |
@@ -87,9 +89,21 @@ $product-manager
 | knowledge-ops | 可选公开来源库怎么维护 | 同步、检索、差异、备份校验与显式恢复 |
 | improve-os | Skill 哪里需要改进 | 坏例归因、最小候选修改与新旧版人工复测 |
 
-一次通常一个主模式，确有依赖再加辅助模式。Agent 按需读取参考，不把 26 个模式同时运行。
+一次通常一个主模式，确有依赖再加辅助模式。Agent 按需读取参考，不把 28 个模式同时运行。
 
 ## 5. 常用指令，可以直接复制
+
+### 比较互斥投入、实验与引用变更
+
+下面每行可以单独使用。涉及项目时附上有权限使用的数据和范围。
+
+```text
+$product-manager 本季只能选提高续费或获取新客。比较被放弃的收益，反求什么转化率会改变决定。
+$product-manager 实验两组各 100 人，原版成功 40，新版成功 44 另有 10 人结局不明。事前要求提高 5 个百分点。现在能放量吗？
+$product-manager 只读复查本项目的成本决定。把原来引用的费率与当前适用档位核对，说明是否触发预算上限。
+```
+
+可照[合成案例](examples/decision-walkthrough.md)复核判断。比较同一批 AI 任务时，按[回放指南](knowledge/paired-replay.md)准备 CSV。在 Skill 根目录运行 `python scripts/compare_tasks.py examples/paired-tasks.csv --currency CNY`。结果仅用于比较样本。新资料涉及项目选择时参考[知识复查](knowledge/evidence-review.md)。
 
 ### 判断需求
 

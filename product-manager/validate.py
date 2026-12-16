@@ -4,6 +4,8 @@ import re, sys, json
 root=Path(__file__).parent
 required=['SKILL.md','README.md','manifest.yaml','agents/openai.yaml','knowledge/glossary.md','knowledge/glossary.json','references/decision-contract.md','references/project-reality.md','references/mode-reverse-decompose.md','references/mode-improve-os.md','references/mode-delivery-os.md','references/living-sources.md','references/knowledge-base-ops.md','references/knowledge-sources.json','references/operating-loop.md','scripts/pm_kb.py','tests/test_pm_kb.py','workflows/continuous-product-loop.md','workflows/skill-improvement-loop.md','templates/project-reverse-map.md','templates/skill-badcase.md','templates/skill-change-proposal.md','templates/system-reality-map.md','templates/role-task-permission-map.md','templates/cross-surface-acceptance.md','templates/evidence-ledger.md','templates/eval-spec.md','tests/behavior/cases.json','tests/behavior/rubric.json','tests/behavior/score.py','tests/behavior/test_score.py','tests/behavior/README.md']
 errors=[]
+required.extend(['knowledge/evidence-review.md', 'knowledge/paired-replay.md', 'scripts/compare_tasks.py',
+                 'examples/paired-tasks.csv', 'examples/decision-walkthrough.md', 'templates/experiment.md'])
 required.extend(['tests/test_pm_kb_changes.py', 'workflows/standard-flow.md'])
 for f in required:
     if not (root/f).exists(): errors.append(f'missing: {f}')
@@ -58,6 +60,9 @@ else:
 if not re.search(r'(?m)^\s*- reverse-decompose\s*$', manifest): errors.append('manifest missing reverse-decompose mode')
 if not re.search(r'(?m)^\s*- improve-os\s*$', manifest): errors.append('manifest missing improve-os mode')
 if not re.search(r'(?m)^\s*- knowledge-ops\s*$', manifest): errors.append('manifest missing knowledge-ops mode')
+for mode in ('strategy', 'experiment'):
+    if f'  - {mode}' not in manifest.splitlines() or f'`references/mode-{mode}.md`' not in skill:
+        errors.append(f'missing mode registration or route: {mode}')
 expected_refs={'mode-competitive-intelligence.md','mode-research-ops.md','mode-pricing.md','mode-ai-economics.md','mode-experience.md','mode-reverse-decompose.md'}
 missing_refs=expected_refs-{p.name for p in (root/'references').glob('*.md')}
 if missing_refs: errors.append('missing core references: '+', '.join(sorted(missing_refs)))

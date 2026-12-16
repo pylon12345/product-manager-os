@@ -44,6 +44,10 @@ Seats、Usage、Outcome、Workflow、Asset、Hybrid 都是候选，不默认其�
 
 计入 Inference、Retrieval、Tools、Retries、Human review 与 Support。重尾使用下避免无护栏 Unlimited。Credits 应对应客户能理解的价值单位；除基础设施买家外，不直接暴露 Token 作为产品价值。
 
+## 调价前做一次反算
+
+在同一批到期客户、同一时间窗内，按实际折扣和用量求各档净贡献。若原方案每户贡献为 A，原续约率为 r，新方案每户贡献为 B，迁移成本摊到每个到期账户为 m，保持原总贡献需新续约率至少为 (A × r + m) / B。仅在 B 为正且分群结构可比时使用。超过 100% 时，当前假设下仅靠续约无法持平。若降级、扩席或用量结构改变，分别按各结果的概率和贡献重算，避免再扣一次流失。比较转化时同时报告分母、净收益与退款窗口。
+
 ## Quality Gate
 
 - Value metric 同时考虑客户价值、可预测性和成本行为。
