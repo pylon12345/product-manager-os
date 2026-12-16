@@ -2,20 +2,23 @@
 
 **面向 AI、Agent、SaaS 与 0→1 项目的中文产品经理 Skill：把用户问题、证据、决策、交付与复查连接起来。**
 
-[![Version](https://img.shields.io/badge/version-1.2.1-blue)](product-manager/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.3.0-blue)](product-manager/CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 
 它让 Agent 按任务选择方法与模板，帮助你判断需求是否值得做、首版应保留什么、AI 功能怎样验收，以及上线后该继续、调整还是停止。重要建议都应说明依据、关键假设、责任人、下一动作和复查条件。
 
-当前版本：**v1.2.1（2026-10-12）**。源码、模板、工作流和测试材料完整公开；客户资料和项目私有记录不随源码发布。
+本分支版本为 **v1.3.0（2026-12-16）**。源码、模板、工作流和测试材料完整公开；客户资料和项目私有记录不随源码发布。
 
 ## 从这里开始
 
 | 你想做什么 | 阅读入口 |
 |---|---|
+| 资源只能投一处，怎样选择 | [战略与资源配置](product-manager/references/mode-strategy.md) |
+| 实验有缺失、AI 更便宜但出错，如何取舍 | [阅读产品和工作台案例](product-manager/examples/decision-walkthrough.md) |
+| 资料更新后，哪些决定该重议 | [知识与证据复查](product-manager/knowledge/evidence-review.md) |
 | 了解定位、方法、架构与能力边界 | [专业介绍与产品运营指南](PRODUCT_MANAGER_OS_GUIDE.md) |
 | 安装并完成第一次调用 | [Codex／Claude／WorkBuddy 安装与升级](product-manager/INSTALL.md) |
-| 查常用指令、26 个模式与详细步骤 | [详细使用说明](product-manager/USER_GUIDE.md) |
+| 查常用指令、28 个模式与详细步骤 | [详细使用说明](product-manager/USER_GUIDE.md) |
 | 按一个案例练习从需求到验收 | [电商 AI 客服演练](product-manager/examples/ecommerce-customer-service.md) |
 | 系统训练 AI 产品经理工作与面试能力 | [AI 产品经理技能训练（第 01–06 期）](training/README.md) |
 | 查看运行规则或本次修复 | [SKILL.md](product-manager/SKILL.md) · [CHANGELOG](product-manager/CHANGELOG.md) |
@@ -70,6 +73,18 @@ flowchart LR
 
 项目记录可使用 `.pmcontext.md`、`product/evidence.md` 和 `product/decisions.md`。Skill 在获授权的范围内读取或维护记录；安装本身不启动后台任务，不自动联系用户、发布产品或操作生产系统。
 
+## v1.3.0 从同一批任务看收益和退步
+
+在仓库根目录运行下面的离线示例。只需 Python 3.10+ 标准库。
+
+```bash
+python product-manager/scripts/compare_tasks.py product-manager/examples/paired-tasks.csv --currency CNY
+```
+
+这组模拟数据中，成功任务从 4 个增至 5 个，每成功任务成本从 0.40 元降至 0.18 元。权限任务却新增一次严重失败。若权限错误零容忍，应先暂停整体切换。详见[输入格式和结果解读](product-manager/knowledge/paired-replay.md)。
+
+新版本还支持[实验设计和结果判读](product-manager/references/mode-experiment.md)。当 100 位读者中 44 人继续阅读、10 人结局未知时，实际继续阅读比例可能在 44% 到 54% 之间。若原基线是 40%，要求提升至少 5 个百分点，现有证据不足以宣布达标。
+
 ## v1.2.1 更新
 
 - 新增正向（从想法到复盘）与反向（从已有产品或竞品到决定）的标准流程，并合并两个重叠的旧正向流程。
@@ -102,7 +117,7 @@ python product-manager/tests/behavior/score.py --check
 
 本 Skill 定义产品任务、流程、信息结构和验收；高保真界面、代码实现与实际部署由设计和开发工作流完成。它辅助产品判断，不能替代真实用户研究、负责人决策或系统验收。
 
-当前 v1.2.1 的完整新旧版人工行为评测仍待完成；合并不代表该评测已经通过。
+v1.3.0 尚未完成同一组案例的新旧版人工盲评。示例数据用于演示判断方法。
 
 ## 开源与文档
 

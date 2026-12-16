@@ -10,7 +10,7 @@
 
 按成功任务归集：Input/Cache/Output/Modal inference、Embedding、Retrieval、Rerank、Storage、Tool/API、Moderation、Retry/Fallback、失败工作流、Human review、Support、Observability。共享成本必须说明分摊方法。
 
-同时报告 p50、p95 和 Heavy-user cohort。平均值不能掩盖重尾和异常循环。
+每成功任务成本 = 窗口内全部任务成本 / 成功任务数，含失败和人工，零成功时无定义。有逐任务数据才报任务成本 p50、p95，有账户数据才分析重度用户。配对复算见 `knowledge/paired-replay.md`。
 
 ## 2. Unit Economics
 

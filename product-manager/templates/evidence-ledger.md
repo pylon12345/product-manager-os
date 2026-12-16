@@ -13,6 +13,7 @@
 - State: USABLE / NEEDS-RECHECK / CONTESTED / SUPERSEDED
 - Recheck trigger: 何时或什么变化会使它需要重查
 - Conflicts with / superseded by: 相关证据 ID；无则填 none
+- Decision-sensitive field: 原字段、单位与适用条件。变化到什么程度需重算或重议
 - Used by decision: 决策 ID；尚未用于决策可填 none
 - Optional KB provenance: 来源 ID / 快照 ID / 内容哈希；引用缓存时填写。快照保存日期与最近成功核验日期分别记录
 

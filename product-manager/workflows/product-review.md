@@ -9,4 +9,4 @@
 7. Risk：Value/Usability/Feasibility/Viability。
 8. AI（适用）：必要性、Eval、成本、安全、Fallback。
 9. Compression：删掉套话。
-10. Verdict：SLOP / ROUGH / SOLID / SHIP-READY + Top 3 修复项。
+10. Verdict：SLOP / ROUGH / SOLID / SHIP-READY。按实际问题列出最多三项修复，单列能否上线及尚缺证据。

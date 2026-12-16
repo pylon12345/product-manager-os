@@ -22,6 +22,10 @@
 | Retry / Failure | | | | | | |
 | Human review / Support | | | | | | |
 
+- All task costs including failures / successful tasks (undefined for zero successes):
+- Per-task cost distribution including failures / predefined slices / missing outcomes:
+- Paired replay recovered, regressed and new critical failures / rollback trigger:
+
 ## Forecast
 | Scenario | Users | Tasks / User | Steps / Task | Model mix | Retry | Monthly cost | Gross margin |
 |---|---:|---:|---:|---|---:|---:|---:|

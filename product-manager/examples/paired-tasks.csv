@@ -1,0 +1,7 @@
+task_id,slice,baseline_success,baseline_critical,baseline_cost,candidate_success,candidate_critical,candidate_cost
+T01,lookup,1,0,0.20,1,0,0.10
+T02,lookup,1,0,0.20,1,0,0.10
+T03,lookup,0,0,0.30,1,0,0.10
+T04,lookup,0,0,0.30,1,0,0.10
+T05,permissions,1,0,0.30,1,0,0.20
+T06,permissions,1,0,0.30,0,1,0.30

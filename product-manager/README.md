@@ -1,4 +1,4 @@
-# AI Product Manager OS v1.2.1
+# AI Product Manager OS v1.3.0
 
 中文产品经理 Skill，面向 AI、Agent、SaaS、0→1 项目与已有产品改版。通过按需路由，将用户问题、证据判断、方案取舍、交付规格、AI 质量与成本、上线复盘组织成可重复的工作方式。
 
@@ -7,7 +7,7 @@
 ## 文档导航
 
 - [安装与升级](INSTALL.md)：Codex、Claude Code、Claude 网页／桌面端与 WorkBuddy 的安装、调用确认、升级和排错。
-- [详细使用说明](USER_GUIDE.md)：输入准备、26 个模式、常用指令与连续项目。
+- [详细使用说明](USER_GUIDE.md)：输入准备、28 个模式、常用指令与连续项目。
 - [电商 AI 客服演练](examples/ecommerce-customer-service.md)：从问题验证到 PRD、Eval 与上线决定。
 - [主入口](SKILL.md)：Agent 执行规则、路由和按需资源。
 - [版本记录](CHANGELOG.md) · [升级说明](UPGRADE_NOTES.md) · [方法来源](SOURCES.md)。
@@ -24,7 +24,7 @@
 | Skill 维护 | 坏例归因、候选改动、同夹具人工评分比较与维护者审批 |
 | 可选知识库 | 白名单同步、本地检索、快照差异、备份校验与恢复 |
 
-包内包含 26 个模式、25 个模板、9 个工作流与 100 个术语。只加载当前任务需要的文件，不把整个知识目录注入每轮上下文。
+包内包含 28 个模式、26 个模板、9 个工作流与 100 个术语。只加载当前任务需要的文件，不把整个知识目录注入每轮上下文。
 
 ## 第一次调用
 
@@ -62,6 +62,13 @@ python tests/behavior/score.py --check
 ```
 
 这些检查验证包结构、工具行为和测试材料。实际模型表现需按 [Behavior regression kit](tests/behavior/README.md)独立评估，不把工具测试当作业务验收。
+
+## v1.3.0
+
+- [战略与资源配置](references/mode-strategy.md)帮助选择目标用户和投入方向，计算哪些条件会使备选方案更好。
+- [实验设计与判读](references/mode-experiment.md)配合[验证卡](templates/experiment.md)，识别分流异常、结果缺失和因果证据不足。
+- [知识复查](knowledge/evidence-review.md)将八个白名单来源对应到具体决定和重算字段。
+- [配对回放](knowledge/paired-replay.md)提供离线计算工具，用[阅读与工作台案例](examples/decision-walkthrough.md)练习取舍。
 
 ## v1.2.1
 
